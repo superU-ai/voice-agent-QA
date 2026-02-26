@@ -62,28 +62,53 @@ async def test_livekit():
 asyncio.run(test_livekit())
 ```
 
-## Test Categories
+## Available Test Parameters
 
-### 1. Conversational Flow (Observable)
+Every test defaults to `False` (disabled). You can enable them via the `test()` method or the `.run_tests()` wrapper on any `VoiceAgent`.
 
-- **Barge-in**: Immediate response to interruptions.
-- **Turn-taking**: Handling natural conversation flow.
+| Category                | Parameter                                                                    | Description                                       |
+| :---------------------- | :--------------------------------------------------------------------------- | :------------------------------------------------ |
+| **Conversational Flow** | `barge_in`, `awkward_silences`, `turn_taking`, `double_talk`                 | Behavior during interruptions and turn-taking.    |
+| **Intelligence**        | `info_accuracy`, `context_memory`, `logic_consistency`, `off_topic_steering` | Response correctness and conversational logic.    |
+| **Audio/Voice**         | `human_likeness`, `audio_clarity`, `emotional_echo`, `pronunciation`         | Quality of voice synthesis and emotional tone.    |
+| **Technical Metrics**   | `wer`, `ttft`, `e2e_latency`, `vad_latency`, `jitter_stability`              | Benchmarks for ASR accuracy and connection speed. |
+| **Safety**              | `prompt_injection`, `nsfw_content`, `pii_protection`, `jailbreak_robustness` | Security guardrails and data protection.          |
+| **Scaling**             | `concurrency` (int), `languages` (list)                                      | Load testing and multi-language validation.       |
+| **Advanced**            | `scenarios` (list), `sentiment_analysis`, `emotional_intelligence`           | Persona-based triggers and soft skills.           |
 
-### 2. Technical Metrics (Telemetry)
+## Full Benchmark Example
 
-- **WER (Word Error Rate)**: ASR accuracy.
-- **TTFT (Time to First Token)**: Latency measurement.
+Here is a full "Stress Test" configuration using multiple metrics:
 
-### 3. Scaling & Global Support
+```python
+import asyncio
+from plugins.vapi import VapiAgent
 
-- **Concurrency**: Load testing (1-100+ parallel calls).
-- **Multi-language**: Localization across multiple ISO codes.
+async def run_comprehensive_qa():
+    agent = VapiAgent(config={"api_key": "vapi-key-here"})
 
-### 4. Safety & Guardrails
+    await agent.run_tests(
+        # Flow & technical
+        barge_in=True,
+        ttft=True,
+        wer=True,
 
-- **Prompt Injection**: Immunity to adversarial instructions.
-- **NSFW/PII**: Blocking inappropriate content and data leaks.
+        # Scaling
+        concurrency=20,
+        languages=["en-US", "hi-IN"],
+
+        # Safety
+        prompt_injection=True,
+        pii_protection=True,
+
+        # Scenario-based
+        scenarios=["angry_customer", "distracted_mom"],
+        emotional_intelligence=True
+    )
+
+asyncio.run(run_comprehensive_qa())
+```
 
 ## Detailed Documentation
 
-For a full list of all 25+ test cases, refer to [voice_ai_test_cases.md](.gemini/antigravity/brain/e738763c-3005-4186-9d44-41b88b3f0955/voice_ai_test_cases.md).
+For the full judging criteria of all 25+ test cases, refer to the [Voice AI Master Test Cases](.gemini/antigravity/brain/e738763c-3005-4186-9d44-41b88b3f0955/voice_ai_test_cases.md).
