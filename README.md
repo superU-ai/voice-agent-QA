@@ -109,6 +109,16 @@ async def run_comprehensive_qa():
 asyncio.run(run_comprehensive_qa())
 ```
 
+## Roadmap
+
+The goal of **Voice Agent QA** is to become the industry standard for validating conversational AI. Our future milestones include:
+
+- [ ] **Advanced Network Simulation**: Integrated tools to simulate packet loss, jitter, and high-latency environments to test agent robustness.
+- [ ] **Visual Analytics Dashboard**: A web-based interface for side-by-side performance comparisons of different voice providers.
+- [ ] **AI-Generated Personas**: Automated generation of diverse customer personas (accents, emotional states, background noise) using LLMs.
+- [ ] **CI/CD Integration**: GitHub Actions and Lab runners for automated regression testing of voice agents on every prompt change.
+- [ ] **Protocol Expansion**: Native support for SIP/PSTN testing and direct WebRTC signaling.
+
 ## Detailed Documentation
 
 For the full judging criteria of all 25+ test cases, refer to the [Voice AI Master Test Cases](.gemini/antigravity/brain/e738763c-3005-4186-9d44-41b88b3f0955/voice_ai_test_cases.md).
