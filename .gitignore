@@ -1,2 +1,5 @@
 .env
 .venv
+ivr_audios
+
+*.pyc

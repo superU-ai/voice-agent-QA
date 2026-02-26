@@ -8,6 +8,7 @@ dependencies = [
     "livekit>=0.19.1",
     "python-dotenv>=1.0.1",
     "litellm>=1.0.0",
+    "elevenlabs>=2.36.1",
 ]
 
 [build-system]

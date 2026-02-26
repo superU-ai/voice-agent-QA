@@ -1,4 +1,5 @@
 from llm import LLMClient
+from tts import TTSClient
 
 class VoiceQA:
     """
@@ -188,16 +189,21 @@ if __name__ == "__main__":
         qa = VoiceQA(agent)
         
         # 3. Generate scenario variations (customer opening lines)
-        sessions_count = 3
-        await qa.scenario_generator("Customer Busy", "Voice agent selling toothpaste", sessions=sessions_count)
-        print(f"\nGenerated {sessions_count} Customer Prompts:\n", qa.prompts)
-        
-        # 4. Generate customer-only IVR scripts for each prompt
-        for i, prompt in enumerate(qa.prompts):
-            print(f"\n{'='*60}")
-            print(f"  Script #{i+1} (from prompt: '{prompt}')")
-            print(f"{'='*60}")
-            script = await qa.IVR_script_generator(prompt)
-            print(script)
+        if qa.test_type == "IVR":
+            sessions_count = 3
+            await qa.scenario_generator("Customer Busy", "Voice agent selling toothpaste", sessions=sessions_count)
+            print(f"\nGenerated {sessions_count} Customer Prompts:\n", qa.prompts)
+            
+            # 4. Generate customer-only IVR scripts for each prompt
+            for i, prompt in enumerate(qa.prompts):
+                print(f"\n{'='*60}")
+                print(f"  Script #{i+1} (from prompt: '{prompt}')")
+                print(f"{'='*60}")
+                script = await qa.IVR_script_generator(prompt)
+                print(script)
+
+                #  run the tts.py file to generate audio for the script
+                tts = TTSClient()
+                tts.generate(script, output_path=f"ivr_audios/test_call_{i+1}.mp3")
 
     asyncio.run(main())
