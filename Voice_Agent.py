@@ -9,7 +9,7 @@ class VoiceAgent:
         self.config = config or {}
         self.is_connected = False
 
-    def connect(self):
+    async def connect(self):
         """
         Establishes a connection to the Voice AI platform.
         """
@@ -18,15 +18,24 @@ class VoiceAgent:
         self.is_connected = True
         print(f"Success: Connected to {self.name} ({self.agent_description})")
 
-    def run_tests(self, **kwargs):
+    async def send_data(self, data):
+        """
+        Sends data to the Voice AI platform.
+        """
+        print(f"Sending data to Voice Agent: {self.name}...")
+        # Data sending logic would go here
+        print(f"Success: Data sent to {self.name}")
+
+    async def run_tests(self, **kwargs):
         """
         Executes the benchmark test suite via the VoiceQA system.
         """
         from VOICE_QA import VoiceQA
         qa_system = VoiceQA(self)
-        qa_system.test(**kwargs)
+        await qa_system.test(**kwargs)
 
 if __name__ == "__main__":
+    import asyncio
     # Example Usage:
     my_agent = VoiceAgent(
         name="SupportBot_v3",
@@ -34,9 +43,9 @@ if __name__ == "__main__":
     )
     
     # We can run tests directly - it will auto-connect via VoiceQA
-    my_agent.run_tests(
+    asyncio.run(my_agent.run_tests(
         barge_in=True,
         info_accuracy=True,
         jailbreak_robustness=True,
         concurrency=10
-    )
+    ))

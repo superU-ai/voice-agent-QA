@@ -10,7 +10,7 @@ class VoiceQA:
         """
         self.agent = agent
 
-    def test(
+    async def test(
         self,
         # Conversational Flow
         barge_in=False,
@@ -64,7 +64,7 @@ class VoiceQA:
         """
         # Automatically connect the agent if not already connected
         if not getattr(self.agent, "is_connected", False):
-            self.agent.connect()
+            await self.agent.connect()
 
         # Capture all local variables (flags) for reporting
         params = locals()

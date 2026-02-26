@@ -1,5 +1,6 @@
 import os
 import sys
+import asyncio
 
 # Ensure parent directory is in path for imports
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -13,12 +14,13 @@ class CartesiaAgent(VoiceAgent):
             config=config
         )
 
-    def connect(self):
+    async def connect(self):
         print(f"Connecting to Cartesia WebSocket for TTS...")
         # Cartesia specific connection logic
+        await asyncio.sleep(0.3)
         self.is_connected = True
         print(f"Connected to Cartesia Sonic API.")
 
-    def run_qa(self, test_case: dict) -> dict:
+    async def run_qa(self, test_case: dict) -> dict:
         print(f"Running Cartesia TTS latency check...")
         return {"status": "success", "agent": self.name}

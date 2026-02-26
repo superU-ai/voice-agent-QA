@@ -18,19 +18,48 @@ uv add git+https://github.com/Git-Pathora/voice-agent-QA.git
 
 ## Quick Start
 
-The main entry point is the `test()` function in `QA.py`. By default, all tests are disabled. You can enable specific categories or parameters based on your requirements.
+The framework is built on an **asynchronous** architecture. Use the `VoiceAgent` class or its specialized subclasses (like `LiveKitAgent`) to run your benchmarks.
+
+### Basic Usage
 
 ```python
-from QA import test
+import asyncio
+from Voice_Agent import VoiceAgent
 
-# Run a hybrid session with specific guardrails and concurrency
-test(
-    barge_in=True,
-    info_accuracy=True,
-    prompt_injection=True,
-    concurrency=10,
-    languages=["en-US", "es-ES"]
-)
+async def run_qa():
+    agent = VoiceAgent(
+        name="MyBot",
+        description="Standard support agent"
+    )
+
+    # Run tests directly on the agent
+    await agent.run_tests(
+        barge_in=True,
+        info_accuracy=True,
+        concurrency=5
+    )
+
+asyncio.run(run_qa())
+```
+
+### LiveKit Integration
+
+Connect to a real-time room using the `LiveKitAgent`.
+
+```python
+import asyncio
+from plugins.livekit import LiveKitAgent
+
+async def test_livekit():
+    agent = LiveKitAgent(config={
+        "url": "wss://your-project.livekit.cloud",
+        "token": "your-access-token"
+    })
+
+    # The agent will auto-connect using your credentials
+    await agent.run_tests(ttft=True, responsiveness=True)
+
+asyncio.run(test_livekit())
 ```
 
 ## Test Categories
