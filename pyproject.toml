@@ -1,0 +1,11 @@
+[project]
+name = "voice-agent-qa"
+version = "0.1.0"
+description = "Voice Agent QA"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
