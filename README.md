@@ -2,6 +2,19 @@
 
 A comprehensive framework for benchmarking and validating Voice AI agents through both observable "human-like" judging and technical telemetry.
 
+## About the Project
+
+**Voice Agent QA** was born out of the need for a unified, rigorous standard for testing conversational AI. While LLM benchmarks focus on text, Voice AI requires a distinct approach that accounts for audio quality, turn-taking patterns, and real-time execution speeds.
+
+This framework allows developers and QA engineers to:
+
+- **Quantify Human Perception**: Evaluate how "human-like" an agent feels through structured judging criteria.
+- **Audit Technical Telemetry**: Measure real-world performance like TTFT (Time to First Token) and Word Error Rate (ASR).
+- **Scale Stress Testing**: Push agents to their limits with high-concurrency sessions across multiple languages.
+- **Enforce Safety**: Run adversarial "jailbreak" scenarios to ensure guardrails are robust before deployment.
+
+Whether you are building with Vapi, Retell, LiveKit, or a custom stack, this project provides the metrics you need to ship with confidence.
+
 ## Installation
 
 Install directly from GitHub using **pip**:
